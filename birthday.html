@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Kavya 🎂</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#ffb6d9,#d8b4fe,#ffc8dd);
+  min-height: 100vh;
+  text-align: center;
+  overflow-x: hidden;
+  color: #721b52;
+}
+
+.container {
+  padding: 30px 18px;
+  max-width: 550px;
+  margin: auto;
+}
+
+.card {
+  background: rgba(255,255,255,0.88);
+  padding: 28px 18px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px #9d3e8260;
+  margin: 20px 0;
+  animation: appear 1s ease;
+}
+
+h1 {
+  color: #e91e83;
+  font-size: 35px;
+  margin: 15px 0;
+}
+
+h2 {
+  color: #bd287a;
+  margin-bottom: 15px;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.cake {
+  font-size: 85px;
+  animation: bounce 1.5s infinite;
+}
+
+button {
+  background: linear-gradient(45deg,#ff4d94,#a855f7);
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 30px;
+  font-size: 16px;
+  margin: 12px 5px;
+  cursor: pointer;
+  box-shadow: 0 5px 12px #e879b4;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.question {
+  margin: 22px 0;
+  padding: 15px;
+  background: #fff0f7;
+  border-radius: 18px;
+}
+
+.answer {
+  font-weight: bold;
+  color: #e91e83;
+  margin-top: 12px;
+  min-height: 25px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  animation: float 6s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes float {
+  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#surprise {
+  display: none;
+  color: #e91e83;
+  font-size: 19px;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+footer {
+  padding: 25px;
+  color: #8b245d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card">
+    <div class="cake">🎂</div>
+    <h1>Happy Birthday Kavya! 🎉</h1>
+    <h2>💗 A Special Day For You 💗</h2>
+
+    <p>
+      आज का दिन बहुत खास है क्योंकि आज एक बहुत ही प्यारी
+      इंसान का Birthday है। 🥰
+      <br><br>
+      मेरी दुआ है कि तुम्हारी जिंदगी खुशियों से भरी रहे,
+      तुम्हारे सारे सपने पूरे हों और तुम्हारी मुस्कान कभी कम न हो। ❤️
+      <br><br>
+      हमेशा ऐसे ही हँसती रहना और खुश रहना। 🌸
+    </p>
+
+    <h2 style="margin-top:20px">Lots of Love ❤️</h2>
+    <h1 style="font-size:30px">From Queen 👑</h1>
+
+    <button onclick="showGift()">🎁 Open Your Surprise</button>
+
+    <div id="surprise">
+      💝 Surprise Kavya! 💝
+      <br>
+      तुम बहुत प्यारी हो और तुम्हारी खुशी हमेशा बनी रहे।
+      <br>
+      Queen की तरफ से ढेर सारा प्यार! 👑💕
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🥰 Kavya, Answer These Questions!</h2>
+    <p>चलो देखते हैं तुम कितने सही जवाब देती हो! 😜</p>
+
+    <div class="question">
+      <p><b>1. आज का दिन इतना खास क्यों है?</b></p>
+      <button onclick="reply(1,'Bilkul sahi! Aaj tumhara birthday hai! 🎂❤️')">My Birthday 🎂</button>
+      <button onclick="reply(1,'Arey! Apna birthday bhool gayi kya? 😂')">Normal Day 😅</button>
+      <div class="answer" id="a1"></div>
+    </div>
+
+    <div class="question">
+      <p><b>2. तुम्हें Birthday पर क्या चाहिए?</b></p>
+      <button onclick="reply(2,'Wow! Queen tumhe virtual gift bhej rahi hai! 🎁')">Lots of Gifts 🎁</button>
+      <button onclick="reply(2,'Awww! Hamesha khush raho! ❤️')">Lots of Love ❤️</button>
+      <button onclick="reply(2,'Party toh banti hai! 🥳')">A Big Party 🎉</button>
+      <div class="answer" id="a2"></div>
+    </div>
+
+    <div class="question">
+      <p><b>3. Queen तुम्हारे लिए क्या है?</b></p>
+      <button onclick="reply(3,'Awww! Best answer! 🥹💕')">Special Person ❤️</button>
+      <button onclick="reply(3,'Hehe! Queen toh Queen hai! 👑😂')">Queen 👑</button>
+      <button onclick="reply(3,'Dosti hamesha aisi hi bani rahe! 🫶')">Good Friend 🥰</button>
+      <div class="answer" id="a3"></div>
+    </div>
+
+    <div class="question">
+      <p><b>4. क्या तुम हमेशा खुश रहने का वादा करती हो?</b></p>
+      <button onclick="reply(4,'Promise yaad rahega! Hamesha smile karna! 😊')">Yes Promise! 💗</button>
+      <button onclick="reply(4,'Queen ko tumhari smile chahiye! 😂❤️')">Sochungi 😜</button>
+      <div class="answer" id="a4"></div>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <h2>💌 One Last Message</h2>
+    <p>
+      Kavya, जिंदगी में चाहे कितनी भी मुश्किलें आएं,
+      कभी अपनी मुस्कान मत खोना।
+      <br><br>
+      तुम्हारा हर आने वाला साल पिछले साल से भी ज्यादा
+      खूबसूरत हो। तुम्हें दुनिया की सारी खुशियाँ मिलें।
+      <br><br>
+      Once Again...
+    </p>
+    <h1>🎂 Happy Birthday Kavya! 🎂</h1>
+    <p>With lots of love and wishes,</p>
+    <h2>👑 Your Queen ❤️</h2>
+  </div>
+
+</div>
+
+<footer>
+  Made with ❤️ by Queen 👑
+  <br>Specially for Kavya 🌸
+</footer>
+
+<script>
+function showGift() {
+  document.getElementById("surprise").style.display = "block";
+  document.getElementById("surprise").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+function reply(number, message) {
+  document.getElementById("a" + number).innerText = message;
+}
+
+// Floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["❤️","💕","💖","💗","🌸"][Math.floor(Math.random()*5)];
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (18 + Math.random()*20) + "px";
+  heart.style.animationDuration = (4 + Math.random()*4) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8000);
+}, 450);
+</script>
+
+</body>
+</html>
